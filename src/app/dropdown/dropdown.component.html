@@ -1,0 +1,52 @@
+<div class="dropdown-container">
+    <button
+      type="button"
+      (click)="toggleExpand()"
+      (focus)="onFocus()"
+      [attr.aria-expanded]="expanded"
+      aria-haspopup="listbox"
+      aria-controls="dropdown-listbox"
+      id="dropdown-button"
+    >
+      Choose Options
+    </button>
+  
+    <div aria-live="polite" class="visually-hidden">
+      {{ liveMessage }}
+    </div>
+  
+    <fieldset
+      *ngIf="expanded"
+      class="dropdown-fieldset"
+      (keydown)="onKeydown($event)"
+    >
+      <legend class="dropdown-legend">Select options</legend>
+  
+      <div
+        id="dropdown-listbox"
+        role="listbox"
+        aria-label="Trading Dashboard"
+        aria-multiselectable="true"
+        class="dropdown-listbox"
+      >
+        <div
+          *ngFor="let option of options; let i = index"
+          role="option"
+          [attr.aria-selected]="selectedOptions.has(option.id)"
+          tabindex="-1"
+          (click)="toggleSelectionByClick(option.id)"
+          class="dropdown-option"
+        >
+        <input
+        type="checkbox"
+        [id]="option.id"
+        [checked]="selectedOptions.has(option.id)"
+        [tabindex]="focusedIndex === i ? 0 : -1"
+        (change)="toggleSelection(option.id, $event)"
+      />      
+          <label [for]="option.id">{{ option.label }}</label>
+        </div>
+      </div>
+    </fieldset>
+  </div>
+  

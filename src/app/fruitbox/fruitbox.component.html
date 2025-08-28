@@ -1,0 +1,60 @@
+<label class="fruitbox-label" [attr.for]="'fruitbox-input'">
+    {{ label }}
+  </label>
+  
+  <div class="fruitbox" [class.open]="isOpen">
+  
+    <!-- INPUT (Trigger) -->
+    <div
+      class="fruitbox-input"
+      id="fruitbox-input"
+      role="button"
+      aria-haspopup="listbox"
+      [attr.aria-expanded]="isOpen"
+      tabindex="0"
+      (click)="onInputClick()"
+      (keydown)="onInputKeydown($event)"
+    >
+      {{ selected.size > 0 ? selectedArray.join(', ') : 'Select options' }}
+    </div>
+  
+    <!-- DROPDOWN PANEL -->
+    <div
+      class="fruitbox-panel"
+      *ngIf="isOpen"
+      role="listbox"
+      aria-multiselectable="true"
+      [attr.aria-labelledby]="'fruitbox-input'"
+    >
+      <div class="fruitbox-list">
+        <div
+          *ngFor="let option of options; let i = index"
+          #optionItem
+          class="fruitbox-option"
+          [class.option-active]="i === activeIndex"
+          role="option"
+          [attr.aria-selected]="isSelected(option)"
+          tabindex="-1"
+          (click)="$event.stopPropagation(); toggleSelection(option)"
+          (keydown)="onOptionKeydown($event, i)"
+        >
+          <!-- Prevent Tab focus on checkbox -->
+          <input
+            type="checkbox"
+            [checked]="isSelected(option)"
+            tabindex="-1"
+            [attr.aria-label]="option"
+            (click)="$event.stopPropagation(); toggleSelection(option)"
+          />
+          <span style="flex: 1;">{{ option }}</span>
+        </div>
+      </div>
+  
+      <div class="fruitbox-buttons">
+        <button type="button" (click)="save()">Save</button>
+        <button type="button" (click)="cancel()">Cancel</button>
+      </div>
+    </div>
+  
+  </div>
+  
